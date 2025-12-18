@@ -73,6 +73,11 @@ h1 {
     font-family: "Nunito", sans-serif;
 }
 
+h2 {
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-family: "Quicksand", sans-serif;
+}
+
 h3 {
     font-size: clamp(1.5rem, 3vw, 2rem);
     font-family: "Quicksand", sans-serif;
@@ -210,3 +215,27 @@ h3 {
     margin: 0;
     padding: 0;
 }
+
+.contact {
+    padding: 10% 10%;
+    min-height: 100vh;
+    background-color: var(--bg-section);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.info_row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.icon_img {
+    height: 10vh;
+    width: auto;
+    flex-shrink: 0;
+}
+
