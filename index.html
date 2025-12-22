@@ -9,9 +9,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
     <title>Document</title>
 </head>
+
+
 <body>
     <div class="hero">
-        <div class="hero_elements">
+        <div class="hero_elements section-animate">
             <div class="self_img">
                 <img src="https://www.placecats.com/poppy/300/200" alt="woman smiling">
             </div>
@@ -28,7 +30,7 @@
     <div class="divider_1">
     </div>
     <div class="projects_page">
-        <div class="project_elements">
+        <div class="project_elements section-animate">
             <div class="project_img">
                 <img src="https://www.placecats.com/poppy/300/200" alt="website">
             </div>
@@ -52,7 +54,7 @@
     </div>
     <div class="divider_2"></div>
     <div class="projects_page_2">
-        <div class="project_elements">
+        <div class="project_elements section-animate">
             <div class="project_img">
                 <img src="https://www.placecats.com/poppy/300/200" alt="website">
             </div>
@@ -76,7 +78,7 @@
     </div>
     <div class="divider_1"></div>
     <div class="projects_page">
-        <div class="project_elements">
+        <div class="project_elements section-animate">
             <div class="project_img">
                 <img src="https://www.placecats.com/poppy/300/200" alt="website">
             </div>
@@ -100,7 +102,7 @@
     </div>
     <div class="divider_2"></div>
     <div class="about">
-        <div class="about_container">
+        <div class="about_container section-animate">
             <h3>Lorem ipsum dolor sit amet, consectetur 
                 adipiscing elit. Nulla tincidunt metus 
                 volutpat dui eleifend tristique. 
@@ -118,7 +120,7 @@
     </div>
     <div class="divider_1"></div>
     <div class="skills">
-        <div class="skills_r1">
+        <div class="skills_r1 section-animate">
             <div class="skill_container">
                 <div class="skills_icon">
                     <img src="./assets/images/icons/html5.svg" alt="HTML5 Logo" class="tech_icon">
@@ -147,7 +149,7 @@
                 </div>
             </div>
         </div>
-        <div class="skills_r2">
+        <div class="skills_r2 section-animate">
             <div class="skill_container">
                 <div class="skills_icon">
                     <img src="./assets/images/icons/reactjs.svg" alt="REACT Logo" class="tech_icon">
@@ -161,7 +163,7 @@
     </div>
     <div class="divider_2"></div>
     <div class="contact">
-        <div class="info_row">
+        <div class="info_row section-animate">
             <div class="cont_icon">
                 <img src="./assets/images/icons/iconmonstr-email.svg" alt="email" class="icon_img">
             </div>
@@ -169,7 +171,7 @@
                 <h2><a href="nelsonmichelleweb@gmail.com">Email</a></h2>
             </div>
         </div>
-        <div class="info_row">
+        <div class="info_row section-animate">
             <div class="cont_icon">
                 <img src="./assets/images/icons/iconmonstr-linkedin.svg" alt="linkedin" class="icon_img">
             </div>
@@ -177,7 +179,7 @@
                 <h2><a href="www.linkedin.com/in/michelle-nelson-web">LinkedIn</a></h2>
             </div>
         </div>
-        <div class="info_row">
+        <div class="info_row section-animate">
             <div class="cont_icon">
                 <img src="./assets/images/icons/iconmonstr-github.svg" alt="linkedin" class="icon_img">
             </div>
@@ -185,12 +187,34 @@
                 <h2><a href="https://github.com/nelsonmichelleweb">Github</a></h2>
             </div>
         </div>
-        <div class="info_text">
+        <div class="info_text section-animate">
             <h2>Feel free to reach out!</h2>
         </div>
     </div>
     <div class="footer">
         <p>© 2025 Michelle Nelson</p>
     </div>
+
+    <script>
+  const sections = document.querySelectorAll('.section-animate');
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // animate once
+        }
+      });
+    },
+    {
+      threshold: 0.15,
+    }
+  );
+
+  sections.forEach(section => {
+    observer.observe(section);
+  });
+</script>
 </body>
 </html>
