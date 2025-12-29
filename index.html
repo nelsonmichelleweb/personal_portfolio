@@ -6,12 +6,31 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     <title>Document</title>
 </head>
 
 
 <body>
+
+    <div class="hamburger_menu">
+        
+        <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+
+        <nav class="nav-menu" id="nav-menu">
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </div>
+
     <div class="hero">
         <div class="hero_elements section-animate">
             <div class="self_img">
@@ -29,7 +48,7 @@
     </div>
     <div class="divider_1">
     </div>
-    <div class="projects_page">
+    <div class="projects_page" id="projects">
         <div class="project_elements section-animate">
             <div class="project_img">
                 <img src="https://www.placecats.com/poppy/300/200" alt="website">
@@ -44,15 +63,15 @@
                         volutpat dui eleifend tristique. 
                         Suspendisse non massa consequat, 
                         sodales odio sed, sagittis augue.
-                         Donec non massa enim. </h3>
+                        Donec non massa enim. </h3>
                 </div>
                 <div class="link_git">
-                    <a href="#"><h3>Link</h3></a> <h3>|</h3> <a href="#"><h3>Github</h3></a>
+                    <a href="#"><h3>Link</h3></a> <h3 class="link-seperator">|</h3> <a href="#"><h3>Github</h3></a>
                 </div>
             </div>
         </div>
     </div>
-    <div class="divider_2"></div>
+    
     <div class="projects_page_2">
         <div class="project_elements section-animate">
             <div class="project_img">
@@ -68,15 +87,15 @@
                         volutpat dui eleifend tristique. 
                         Suspendisse non massa consequat, 
                         sodales odio sed, sagittis augue.
-                         Donec non massa enim. </h3>
+                        Donec non massa enim. </h3>
                 </div>
                 <div class="link_git">
-                    <a href="#"><h3>Link</h3></a> <h3>|</h3> <a href="#"><h3>Github</h3></a>
+                    <a href="#"><h3>Link</h3></a> <h3 class="link-seperator">|</h3> <a href="#"><h3>Github</h3></a>
                 </div>
             </div>
         </div>
     </div>
-    <div class="divider_1"></div>
+    
     <div class="projects_page">
         <div class="project_elements section-animate">
             <div class="project_img">
@@ -92,16 +111,16 @@
                         volutpat dui eleifend tristique. 
                         Suspendisse non massa consequat, 
                         sodales odio sed, sagittis augue.
-                         Donec non massa enim. </h3>
+                        Donec non massa enim. </h3>
                 </div>
                 <div class="link_git">
-                    <a href="#"><h3>Link</h3></a> <h3>|</h3> <a href="#"><h3>Github</h3></a>
+                    <a href="#"><h3>Link</h3></a> <h3 class="link-seperator">|</h3> <a href="#"><h3>Github</h3></a>
                 </div>
             </div>
         </div>
     </div>
     <div class="divider_2"></div>
-    <div class="about">
+    <div class="about" id="about">
         <div class="about_container section-animate">
             <h3>Lorem ipsum dolor sit amet, consectetur 
                 adipiscing elit. Nulla tincidunt metus 
@@ -119,7 +138,7 @@
         </div>
     </div>
     <div class="divider_1"></div>
-    <div class="skills">
+    <div class="skills" id="skills">
         <div class="skills_r1 section-animate">
             <div class="skill_container">
                 <div class="skills_icon">
@@ -162,7 +181,7 @@
         </div>
     </div>
     <div class="divider_2"></div>
-    <div class="contact">
+    <div class="contact" id="contact">
         <div class="info_row section-animate">
             <div class="cont_icon">
                 <img src="./assets/images/icons/iconmonstr-email.svg" alt="email" class="icon_img">
@@ -196,25 +215,42 @@
     </div>
 
     <script>
-  const sections = document.querySelectorAll('.section-animate');
+        const sections = document.querySelectorAll('.section-animate');
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(entry => {
+        const observer = new IntersectionObserver(
+        (entries) => {
+        entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+            entry.target.classList.add('visible');
           observer.unobserve(entry.target); // animate once
         }
-      });
+        });
     },
     {
-      threshold: 0.15,
+    threshold: 0.15,
     }
   );
 
   sections.forEach(section => {
     observer.observe(section);
   });
+</script>
+<script>
+    const btn = document.getElementById("hamburger-btn");
+const menu = document.getElementById("nav-menu");
+
+btn.addEventListener("click", () => {
+  btn.classList.toggle("open");   
+  menu.classList.toggle("active"); 
+});
+
+
+menu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    btn.classList.remove("open");
+    menu.classList.remove("active");
+  });
+});
 </script>
 </body>
 </html>
